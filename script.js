@@ -44,3 +44,26 @@ if (toggle && links) {
 document.querySelectorAll('[data-year]').forEach(el => {
   el.textContent = new Date().getFullYear();
 });
+
+// Let readers move through testimonials at their own pace.
+document.querySelectorAll('[data-quote-carousel]').forEach(carousel => {
+  const slides = [...carousel.querySelectorAll('.quote-slides > figure')];
+  const controls = carousel.querySelector('[data-quote-controls]');
+  const previous = carousel.querySelector('[data-quote-prev]');
+  const next = carousel.querySelector('[data-quote-next]');
+  const position = carousel.querySelector('[data-quote-position]');
+  if (slides.length < 2 || !controls || !previous || !next || !position) return;
+
+  let current = 0;
+  function showQuote(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    position.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  previous.addEventListener('click', () => showQuote(current - 1));
+  next.addEventListener('click', () => showQuote(current + 1));
+  showQuote(0);
+  carousel.classList.add('is-enhanced');
+  controls.hidden = false;
+});
