@@ -38,6 +38,8 @@ No build system or dependencies are required.
 
 ## Contact
 Prissha Chawla — `chawlaps@mail.uc.edu`
+Palash Patel —  'patel9ps@mail.uc.edu'
+
 
 
 ## Updating the semester
